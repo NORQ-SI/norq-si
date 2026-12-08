@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# NORQ local dev data (dev store, dev files) and test output
+/.data
+/.data-test
+/test-results
+/playwright-report
