@@ -1,4 +1,5 @@
 import type { Assessment } from "./schema";
+import { titleFromPrompt } from "@/lib/utils";
 import type { AssessInput } from "./engine";
 
 /**
@@ -30,9 +31,8 @@ export function sampleAssessment({ prompt, refinements }: AssessInput): Assessme
     ],
     "Request execution",
   );
-  const short = prompt.replace(/\s+/g, " ").slice(0, 60).trim();
   return {
-    title: `Development sample: ${short.length > 3 ? short : "Custom project"}`,
+    title: titleFromPrompt(prompt),
     summary:
       "This is a development sample generated without an AI provider. With credentials configured, NORQ Intelligence produces a tailored assessment of the request here.",
     objective: "Illustrate the assessment layout and project flow during development.",

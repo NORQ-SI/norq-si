@@ -134,11 +134,6 @@ export default async function AdminProject({ params }: { params: Promise<{ id: s
 
           {a ? (
             <div>
-              {project.assessment_is_sample && (
-                <div className="mb-2">
-                  <DevLabel>Development sample assessment</DevLabel>
-                </div>
-              )}
               <AssessmentCard assessment={a} isSample={project.assessment_is_sample} label="Customer's preliminary assessment" />
             </div>
           ) : (
@@ -209,7 +204,7 @@ export default async function AdminProject({ params }: { params: Promise<{ id: s
                 </li>
               ))}
             </ol>
-            <ActionForm action={staffMessageAction.bind(null, project.id)} submitLabel="Send to customer" resetOnSuccess>
+            <ActionForm action={staffMessageAction.bind(null, project.id)} submitLabel="Send message" resetOnSuccess>
               <Field id="msg" label="Message (visible to the customer)">
                 <Textarea id="msg" name="body" rows={3} maxLength={5000} />
               </Field>

@@ -52,3 +52,12 @@ export const STATUS_LABEL: Record<string, string> = {
   completed: "Completed",
   cancelled: "Cancelled",
 };
+
+/** A short, readable title from free text: first sentence, cut at a word boundary. */
+export function titleFromPrompt(text: string, max = 64) {
+  const first = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s/)[0] ?? "";
+  const clean = first.replace(/[.!?]+$/, "");
+  if (clean.length <= max) return clean || "Custom project";
+  const cut = clean.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 20 ? cut.lastIndexOf(" ") : max).replace(/[,;:]$/, "")}…`;
+}

@@ -13,10 +13,10 @@ export default function Home() {
   return (
     <>
       <section id="start" aria-labelledby="hero-title" className="atmosphere -mt-18 scroll-mt-4 pt-18">
-        <div className="mx-auto max-w-4xl px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+        <div className="mx-auto max-w-5xl px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
           <div className="text-center">
             <p className="text-xs font-medium tracking-[0.18em] text-blue uppercase sm:text-[13px]">The intelligence execution platform</p>
-            <h1 id="hero-title" className="mt-4 text-[40px] leading-[1.06] font-semibold sm:text-[52px] lg:text-[58px]">
+            <h1 id="hero-title" className="mt-4 text-[40px] leading-[1.06] font-semibold sm:text-[52px] lg:text-[54px] xl:whitespace-nowrap">
               Intelligence. <span className="text-blue">Executed on demand.</span>
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-slate-muted sm:text-lg">

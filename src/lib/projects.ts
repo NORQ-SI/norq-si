@@ -13,7 +13,7 @@ import { completionEmail, progressEmail, submissionConfirmationEmail, teamNewPro
 import { getSettings } from "@/lib/settings";
 import { audit } from "@/lib/audit";
 import { trackServer } from "@/lib/analytics/server";
-import { STATUS_LABEL } from "@/lib/utils";
+import { STATUS_LABEL, titleFromPrompt } from "@/lib/utils";
 import type { ChatTurn, Project, ProjectStatus } from "@/lib/db/types";
 
 const optionalText = (max: number) =>
@@ -114,7 +114,7 @@ export async function submitProject(form: FormData): Promise<SubmitResult> {
         budget_range: d.budgetRange,
         marketing_consent: d.marketingConsent === "on",
         privacy_consent_at: now,
-        title: assessment?.title.replace(/^Development sample: /, "") ?? prompt.slice(0, 80),
+        title: assessment?.title ?? titleFromPrompt(prompt),
         category: assessment?.category ?? null,
         original_prompt: prompt,
         assessment,
